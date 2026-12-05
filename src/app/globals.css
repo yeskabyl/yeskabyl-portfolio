@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-bg: #08080a;
+  --color-surface: #0e0e11;
+  --color-elevated: #141418;
+  --color-line: rgb(255 255 255 / 0.075);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-fg: #ededf0;
+  --color-muted: #9b9ba6;
+  --color-subtle: #7a7a85;
+  --color-accent: #a594ff;
+  --color-accent-soft: #c8bfff;
+  --color-accent-blue: #7aa2ff;
+
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-drift-slow: drift-slow 32s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    from { transform: translate3d(-50%, 0, 0) scale(1); }
+    to { transform: translate3d(-46%, 40px, 0) scale(1.08); }
+  }
+  @keyframes drift-slow {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-80px, -60px, 0); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(165 148 255 / 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-subtle);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #e4dfff 0%, var(--color-accent) 45%, var(--color-accent-blue) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+}
+
+@utility bg-dots {
+  background-color: rgb(0 0 0 / 0.25);
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / 0.02);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(237 237 240 / 0.85);
+  transition: border-color 0.25s, color 0.25s, background-color 0.25s;
+  &:hover {
+    border-color: var(--color-line-strong);
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.04);
+  }
+}
+
+@utility chip-accent {
+  border-color: rgb(165 148 255 / 0.22);
+  background: rgb(165 148 255 / 0.06);
+  color: var(--color-accent-soft);
+  &:hover {
+    border-color: rgb(165 148 255 / 0.45);
+    background: rgb(165 148 255 / 0.1);
+    color: #fff;
+  }
+}
+
+@utility link {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(165 148 255 / 0.5);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+  &:hover {
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .btn-primary,
+  .btn-ghost,
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s,
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .btn-primary {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    background: var(--color-fg);
+    color: #0a0a0c;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 8px 30px -10px rgb(165 148 255 / 0.55);
+  }
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 10px 40px -8px rgb(165 148 255 / 0.75);
+  }
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-icon:active {
+    transform: scale(0.97);
+  }
+  .btn-ghost {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-fg);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.05);
+    border-color: rgb(255 255 255 / 0.22);
+  }
+  .btn-icon {
+    height: 2.75rem;
+    padding: 0 1rem;
+    color: var(--color-muted);
+  }
+  .btn-icon:hover {
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  /* Pointer-following light for SpotlightCard. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgb(165 148 255 / 0.07),
+      transparent 45%
+    );
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+  .spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 1px gradient border that fades from accent to the normal hairline. */
+  .gradient-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+      linear-gradient(135deg, rgb(165 148 255 / 0.5), rgb(255 255 255 / 0.06) 40%, rgb(122 162 255 / 0.3)) border-box;
+  }
+
+  /* Data packet travelling along a pipeline connector. */
+  .pipeline-packet {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 10px 2px rgb(165 148 255 / 0.9);
+    animation: packet-y 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  @media (min-width: 768px) {
+    .pipeline-packet {
+      left: 0;
+      top: 50%;
+      margin-left: 0;
+      margin-top: -2.5px;
+      animation-name: packet-x;
+    }
+  }
+  .pipeline-progress {
+    animation: progress linear forwards;
+  }
+}
+
+@keyframes packet-y {
+  0% { top: 0; opacity: 0; }
+  20% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes packet-x {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
